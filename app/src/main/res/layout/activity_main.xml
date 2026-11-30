@@ -7,39 +7,45 @@
     android:background="#ecf0f3">
 
     <LinearLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:padding="16dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_weight="1"
+            android:text="@string/contacts"
+            android:textColor="#000000"
+            android:textSize="30sp"
+            android:fontFamily="sans-serif-medium" />
 
-            <TextView
-                android:id="@+id/titleText"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/contacts"
-                android:textColor="#000000"
-                android:textSize="30sp"
-                android:fontFamily="sans-serif-medium" />
+        <ImageButton
+            android:id="@+id/addButton"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:background="@drawable/circle_bg"
+            android:src="@drawable/ic_add"
+            android:contentDescription="@string/add_contact" />
 
-            <ImageButton
-                android:id="@+id/addButton"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
-                android:background="@drawable/circle_bg"
-                android:src="@drawable/ic_add"
-                android:contentDescription="@string/add_contact" />
-        </LinearLayout>
-
-        <ListView
-            android:id="@+id/contacts"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+        <ImageButton
+            android:id="@+id/menuButton"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="10dp"
+            android:background="@null"
+            android:src="@drawable/ic_more"
+            android:contentDescription="@string/header_color" />
     </LinearLayout>
+
+    <ListView
+        android:id="@+id/contacts"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp" />
 </LinearLayout>

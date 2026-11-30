@@ -64,6 +64,11 @@ public class ConversationActivity extends Activity {
 
         bindHeader();
         setupInput();
+        findViewById(R.id.editButton).setOnClickListener(v -> {
+            Intent intent = new Intent(ConversationActivity.this, ContactEditActivity.class);
+            intent.putExtra("contactId", contact.getId());
+            startActivity(intent);
+        });
         findViewById(R.id.closeButton).setOnClickListener(v -> finish());
     }
 

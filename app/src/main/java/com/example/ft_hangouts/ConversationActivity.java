@@ -37,6 +37,7 @@ public class ConversationActivity extends Activity {
     private MessageAdapter adapter;
     private DatabaseHelper db;
     private ListView messagesList;
+    private boolean receiverRegistered = false;
 
     private final BroadcastReceiver messageReceiver = new BroadcastReceiver() {
         @Override
@@ -90,13 +91,17 @@ public class ConversationActivity extends Activity {
         } else {
             registerReceiver(messageReceiver, filter);
         }
+        receiverRegistered = true;
         refreshMessages();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        unregisterReceiver(messageReceiver);
+        if (receiverRegistered) {
+            unregisterReceiver(messageReceiver);
+            receiverRegistered = false;
+        }
     }
 
     private void refreshMessages() {

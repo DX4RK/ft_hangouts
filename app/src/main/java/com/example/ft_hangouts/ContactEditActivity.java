@@ -3,17 +3,22 @@ package com.example.ft_hangouts;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.Patterns;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.ft_hangouts.db.DatabaseHelper;
 import com.example.ft_hangouts.model.Contact;
 
+import java.io.File;
 import java.io.IOException;
 
 public class ContactEditActivity extends Activity {
@@ -27,19 +32,48 @@ public class ContactEditActivity extends Activity {
     private EditText email;
     private EditText address;
     private ImageView avatar;
+    private Button addPhoto;
+    private Button addContact;
     private Uri selectedPhoto;
+    private int editingId = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_contact);
+        editingId = getIntent().getIntExtra("contactId", -1);
 
+        DatabaseHelper db = DatabaseHelper.getInstance(this);
         firstName = findViewById(R.id.firstNameInput);
         lastName = findViewById(R.id.lastNameInput);
         phone = findViewById(R.id.phoneInput);
         email = findViewById(R.id.emailInput);
         address = findViewById(R.id.addressInput);
         avatar = findViewById(R.id.avatarImage);
+        addPhoto = findViewById(R.id.addPhoto);
+        addContact = findViewById(R.id.addContact);
+
+        if (isEditMode()) {
+            Contact existing = db.getContact(editingId);
+            TextView title = findViewById(R.id.titleText);
+
+            if (existing == null) { finish(); return; }
+            firstName.setText(existing.getFirstName());
+            lastName.setText(existing.getLastName());
+            phone.setText(existing.getPhone());
+            email.setText(existing.getEmail());
+            address.setText(existing.getAddress());
+
+            title.setText(R.string.edit_contact);
+            addContact.setText(R.string.edit_contact);
+            addPhoto.setText(R.string.edit_photo);
+
+            File photo = new File(getFilesDir(), "avatars/contact_" + editingId + ".jpg");
+            if (photo.exists()) {
+                ImageView avatar = findViewById(R.id.avatarImage);
+                avatar.setImageBitmap(BitmapFactory.decodeFile(photo.getAbsolutePath()));
+            }
+        }
 
         if (savedInstanceState != null) {
             selectedPhoto = savedInstanceState.getParcelable(STATE_PHOTO);
@@ -131,6 +165,8 @@ public class ContactEditActivity extends Activity {
 
         return valid;
     }
+
+    private boolean isEditMode() { return editingId != -1; }
 
     private static boolean isValidPhone(String phone) {
         if (!phone.matches("\\+?[0-9() .-]+")) return false;

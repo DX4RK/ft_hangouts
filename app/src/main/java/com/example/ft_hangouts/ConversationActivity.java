@@ -75,6 +75,15 @@ public class ConversationActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (contact == null) return;
+
+        contact = db.getContact(contact.getId());
+        if (contact == null) {
+            finish();
+            return;
+        }
+        bindHeader();
+
         IntentFilter filter = new IntentFilter(SmsReceiver.ACTION_NEW_MESSAGE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(messageReceiver, filter, Context.RECEIVER_NOT_EXPORTED);

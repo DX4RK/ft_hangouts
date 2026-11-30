@@ -26,14 +26,13 @@ public class ContactEditActivity extends Activity {
     private static final String STATE_PHOTO = "selectedPhoto";
     private static final int PICK_IMAGE_REQUEST = 1;
 
+    private DatabaseHelper db;
     private EditText firstName;
     private EditText lastName;
     private EditText phone;
     private EditText email;
     private EditText address;
     private ImageView avatar;
-    private Button addPhoto;
-    private Button addContact;
     private Uri selectedPhoto;
     private int editingId = -1;
 
@@ -41,21 +40,22 @@ public class ContactEditActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_contact);
+
+        db = DatabaseHelper.getInstance(this);
         editingId = getIntent().getIntExtra("contactId", -1);
 
-        DatabaseHelper db = DatabaseHelper.getInstance(this);
         firstName = findViewById(R.id.firstNameInput);
         lastName = findViewById(R.id.lastNameInput);
         phone = findViewById(R.id.phoneInput);
         email = findViewById(R.id.emailInput);
         address = findViewById(R.id.addressInput);
         avatar = findViewById(R.id.avatarImage);
-        addPhoto = findViewById(R.id.addPhoto);
-        addContact = findViewById(R.id.addContact);
 
         if (isEditMode()) {
             Contact existing = db.getContact(editingId);
             TextView title = findViewById(R.id.titleText);
+            Button addPhoto = findViewById(R.id.addPhoto);
+            Button addContact = findViewById(R.id.addContact);
 
             if (existing == null) { finish(); return; }
             firstName.setText(existing.getFirstName());
@@ -117,10 +117,17 @@ public class ContactEditActivity extends Activity {
         Contact contact = new Contact(
                 text(firstName), text(lastName), text(phone), text(email), text(address));
 
-        long id = DatabaseHelper.getInstance(this).addContact(contact);
-        if (id == -1) {
-            Toast.makeText(this, R.string.contact_add_error, Toast.LENGTH_SHORT).show();
-            return;
+        long id = -1;
+        if (isEditMode()) {
+            id = editingId;
+            contact.setId(editingId);
+            db.updateContact(contact);
+        } else {
+            id = db.addContact(contact);
+            if (id == -1) {
+                Toast.makeText(this, R.string.contact_add_error, Toast.LENGTH_SHORT).show();
+                return;
+            }
         }
 
         if (selectedPhoto != null) {
@@ -132,7 +139,7 @@ public class ContactEditActivity extends Activity {
             }
         }
 
-        Toast.makeText(this, R.string.contact_added, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, isEditMode() ? R.string.contact_edited : R.string.contact_added, Toast.LENGTH_SHORT).show();
         finish();
     }
 

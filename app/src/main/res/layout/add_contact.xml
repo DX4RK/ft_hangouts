@@ -160,12 +160,31 @@
         </LinearLayout>
     </ScrollView>
 
-    <Button
-        android:id="@+id/addContact"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:background="@drawable/button_rounded"
-        android:textColor="#FFFFFF"
-        android:text="@string/add_contact" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp">
+
+        <Button
+            android:id="@+id/addContact"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_rounded"
+            android:textColor="#FFFFFF"
+            android:text="@string/add_contact" />
+
+        <ImageButton
+            android:id="@+id/deleteButton"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/button_rounded"
+            android:backgroundTint="#E53935"
+            android:src="@drawable/ic_delete"
+            android:contentDescription="@string/delete_contact" />
+    </LinearLayout>
+
 </LinearLayout>

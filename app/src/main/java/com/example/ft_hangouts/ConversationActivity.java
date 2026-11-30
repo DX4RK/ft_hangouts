@@ -76,6 +76,7 @@ public class ConversationActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        HeaderColor.apply(this);
         if (contact == null) return;
 
         contact = db.getContact(contact.getId());

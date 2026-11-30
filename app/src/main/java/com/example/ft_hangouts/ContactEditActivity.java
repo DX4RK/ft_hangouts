@@ -42,6 +42,7 @@ public class ContactEditActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_contact);
+        HeaderColor.apply(this);
 
         db = DatabaseHelper.getInstance(this);
         editingId = getIntent().getIntExtra("contactId", -1);

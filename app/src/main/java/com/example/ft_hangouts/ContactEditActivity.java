@@ -1,6 +1,7 @@
 package com.example.ft_hangouts;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.BitmapFactory;
@@ -85,6 +86,15 @@ public class ContactEditActivity extends Activity {
             if (selectedPhoto != null) avatar.setImageURI(selectedPhoto);
         }
 
+        deleteButton.setOnClickListener(v -> {
+            new AlertDialog.Builder(ContactEditActivity.this)
+                    .setTitle("Delete Contact")
+                    .setMessage("Are you sure? All message will be erased.")
+                    .setPositiveButton("Delete", (dialog, which) -> deleteContact())
+                    .setNegativeButton("Cancel", null)
+                    .show();
+        });
+
         findViewById(R.id.closeButton).setOnClickListener(v -> finish());
         findViewById(R.id.addPhoto).setOnClickListener(v -> pickPhoto());
         findViewById(R.id.addContact).setOnClickListener(v -> saveContact());
@@ -145,6 +155,20 @@ public class ContactEditActivity extends Activity {
         }
 
         Toast.makeText(this, isEditMode() ? R.string.contact_edited : R.string.contact_added, Toast.LENGTH_SHORT).show();
+        finish();
+    }
+
+    private void deleteContact() {
+        if (!isEditMode()) return;
+
+        if (db.deleteContact(editingId) == 0) {
+            Toast.makeText(this, "Could not delete contact", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        File photo = new File(getFilesDir(), "avatars/contact_" + editingId + ".jpg");
+        if (photo.exists() && !photo.delete())
+            Log.w("AVATAR", "Could not delete " + photo);
         finish();
     }
 

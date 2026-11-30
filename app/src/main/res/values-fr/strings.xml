@@ -13,6 +13,7 @@
     <string name="close_page">Fermer la page</string>
     <string name="contact_not_found">Contact introuvable</string>
     <string name="contact_added">Contact ajouté\u00A0!</string>
+    <string name="contact_edited">Contact modifié\u00A0!</string>
     <string name="contact_add_error">Erreur lors de l\'ajout du contact</string>
     <string name="avatar_save_error">Contact enregistré, mais la photo n\'a pas pu être sauvegardée</string>
     <string name="no_image_picker">Aucune application disponible pour sélectionner une image</string>

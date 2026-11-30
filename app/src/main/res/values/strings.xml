@@ -8,6 +8,7 @@
     <string name="address">Address</string>
     <string name="add_contact">Add Contact</string>
     <string name="edit_contact">Edit Contact</string>
+    <string name="delete_contact">Delete contact</string>
     <string name="add_photo">Add Photo</string>
     <string name="edit_photo">Edit Photo</string>
     <string name="close_page">Close Page</string>

@@ -14,6 +14,7 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.view.View;
 
 import com.example.ft_hangouts.db.DatabaseHelper;
 import com.example.ft_hangouts.model.Contact;
@@ -44,6 +45,7 @@ public class ContactEditActivity extends Activity {
         db = DatabaseHelper.getInstance(this);
         editingId = getIntent().getIntExtra("contactId", -1);
 
+        ImageButton deleteButton = findViewById(R.id.deleteButton);
         firstName = findViewById(R.id.firstNameInput);
         lastName = findViewById(R.id.lastNameInput);
         phone = findViewById(R.id.phoneInput);
@@ -63,6 +65,7 @@ public class ContactEditActivity extends Activity {
             phone.setText(existing.getPhone());
             email.setText(existing.getEmail());
             address.setText(existing.getAddress());
+            deleteButton.setVisibility(View.VISIBLE);
 
             title.setText(R.string.edit_contact);
             addContact.setText(R.string.edit_contact);
@@ -73,6 +76,8 @@ public class ContactEditActivity extends Activity {
                 ImageView avatar = findViewById(R.id.avatarImage);
                 avatar.setImageBitmap(BitmapFactory.decodeFile(photo.getAbsolutePath()));
             }
+        } else {
+            deleteButton.setVisibility(View.GONE);
         }
 
         if (savedInstanceState != null) {

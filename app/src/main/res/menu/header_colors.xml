@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/color_default" android:title="@string/color_default" />
+    <item android:id="@+id/color_blue" android:title="@string/color_blue" />
+    <item android:id="@+id/color_green" android:title="@string/color_green" />
+    <item android:id="@+id/color_pink" android:title="@string/color_pink" />
+    <item android:id="@+id/color_yellow" android:title="@string/color_yellow" />
+</menu>

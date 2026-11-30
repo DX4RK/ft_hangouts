@@ -7,7 +7,9 @@
     <string name="email">E-mail</string>
     <string name="address">Adresse</string>
     <string name="add_contact">Ajouter un contact</string>
+    <string name="edit_contact">Modifier le contact</string>
     <string name="add_photo">Ajouter une photo</string>
+    <string name="edit_photo">Modifier la photo</string>
     <string name="close_page">Fermer la page</string>
     <string name="contact_not_found">Contact introuvable</string>
     <string name="contact_added">Contact ajouté\u00A0!</string>

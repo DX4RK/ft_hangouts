@@ -27,4 +27,10 @@
     <string name="avatar_placeholder">?</string>
     <string name="edit_message_hint">Écrire un message</string>
     <string name="send_button_description">Envoyer</string>
+    <string name="header_color">Couleur de l\'en-tête</string>
+    <string name="color_default">Par défaut</string>
+    <string name="color_blue">Bleu</string>
+    <string name="color_green">Vert</string>
+    <string name="color_pink">Rose</string>
+    <string name="color_yellow">Jaune</string>
 </resources>

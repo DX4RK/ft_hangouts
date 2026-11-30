@@ -78,6 +78,14 @@
                     android:textColor="#666666"
                     android:textSize="14sp" />
             </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/editButton"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:background="@null"
+                android:src="@drawable/ic_edit"
+                android:contentDescription="@string/close_page" />
         </LinearLayout>
 
         <ListView

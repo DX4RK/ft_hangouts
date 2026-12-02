@@ -87,9 +87,12 @@ public class MainActivity extends Activity {
     }
 
     private void requestSmsPermissionIfNeeded() {
-        if (checkSelfPermission(Manifest.permission.RECEIVE_SMS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.RECEIVE_SMS},
-                    REQUEST_SMS_PERMISSION);
+        if (checkSelfPermission(Manifest.permission.RECEIVE_SMS) != PackageManager.PERMISSION_GRANTED
+                || checkSelfPermission(Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{
+                    Manifest.permission.RECEIVE_SMS,
+                    Manifest.permission.SEND_SMS
+            }, REQUEST_SMS_PERMISSION);
         }
     }
 }

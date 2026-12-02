@@ -9,6 +9,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -18,6 +19,7 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.telephony.SmsManager;
 
 import com.example.ft_hangouts.adapter.MessageAdapter;
 import com.example.ft_hangouts.db.DatabaseHelper;
@@ -147,6 +149,7 @@ public class ConversationActivity extends Activity {
             String text = editMessage.getText().toString().trim();
             if (text.isEmpty()) return;
 
+            sendSms(contact.getPhone(), text);
             db.addMessage(new Message(contact.getId(), text, System.currentTimeMillis(), true));
             editMessage.setText("");
             refreshMessages();
@@ -162,6 +165,18 @@ public class ConversationActivity extends Activity {
             }
             return false;
         });
+    }
+
+    private void sendSms(String phoneNumber, String smsBody) {
+        try {
+            SmsManager smsManager = SmsManager.getDefault();
+            smsManager.sendTextMessage(phoneNumber, null, smsBody, null, null);
+            Toast.makeText(getApplicationContext(), "Sms sent!", Toast.LENGTH_LONG).show();
+        } catch (Exception ex) {
+            Toast.makeText(getApplicationContext(),"Your sms has failed...",
+                    Toast.LENGTH_LONG).show();
+            Log.d("SMS_DEBUG", ex.toString());
+        }
     }
 
     private static String nullToEmpty(String s) {

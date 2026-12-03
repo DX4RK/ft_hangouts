@@ -32,10 +32,21 @@
                 android:src="@drawable/ic_back"
                 android:contentDescription="@string/close_page" />
 
+            <LinearLayout
+                android:id="@+id/contactInfo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true">
+
             <FrameLayout
                 android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="5dp">
+                android:layout_height="48dp">
 
                 <ImageView
                     android:id="@+id/avatarImage"
@@ -80,6 +91,7 @@
                     android:textColor="#666666"
                     android:textSize="14sp" />
             </LinearLayout>
+            </LinearLayout>
 
             <ImageButton
                 android:id="@+id/editButton"
@@ -87,7 +99,7 @@
                 android:layout_height="15dp"
                 android:background="@null"
                 android:src="@drawable/ic_edit"
-                android:contentDescription="@string/close_page" />
+                android:contentDescription="@string/edit_contact" />
         </LinearLayout>
 
         <ListView

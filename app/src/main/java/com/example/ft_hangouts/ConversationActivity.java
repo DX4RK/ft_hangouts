@@ -72,6 +72,11 @@ public class ConversationActivity extends Activity {
             intent.putExtra("contactId", contact.getId());
             startActivity(intent);
         });
+        findViewById(R.id.contactInfo).setOnClickListener(v -> {
+            Intent intent = new Intent(ConversationActivity.this, ContactDetailActivity.class);
+            intent.putExtra(MainActivity.EXTRA_CONTACT_ID, contact.getId());
+            startActivity(intent);
+        });
         findViewById(R.id.closeButton).setOnClickListener(v -> finish());
     }
 

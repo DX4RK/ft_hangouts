@@ -4,9 +4,10 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.util.Patterns;
 import android.widget.Button;
@@ -20,7 +21,6 @@ import android.view.View;
 import com.example.ft_hangouts.db.DatabaseHelper;
 import com.example.ft_hangouts.model.Contact;
 
-import java.io.File;
 import java.io.IOException;
 
 public class ContactEditActivity extends Activity {
@@ -35,6 +35,7 @@ public class ContactEditActivity extends Activity {
     private EditText email;
     private EditText address;
     private ImageView avatar;
+    private TextView avatarLetter;
     private Uri selectedPhoto;
     private int editingId = -1;
 
@@ -54,6 +55,14 @@ public class ContactEditActivity extends Activity {
         email = findViewById(R.id.emailInput);
         address = findViewById(R.id.addressInput);
         avatar = findViewById(R.id.avatarImage);
+        avatarLetter = findViewById(R.id.avatar);
+
+        firstName.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable s) { updateAvatarLetter(); }
+        });
+        updateAvatarLetter();
 
         if (isEditMode()) {
             Contact existing = db.getContact(editingId);
@@ -73,18 +82,14 @@ public class ContactEditActivity extends Activity {
             addContact.setText(R.string.edit_contact);
             addPhoto.setText(R.string.edit_photo);
 
-            File photo = new File(getFilesDir(), "avatars/contact_" + editingId + ".jpg");
-            if (photo.exists()) {
-                ImageView avatar = findViewById(R.id.avatarImage);
-                avatar.setImageBitmap(BitmapFactory.decodeFile(photo.getAbsolutePath()));
-            }
+            ContactViews.bindAvatar(existing, avatarLetter, avatar);
         } else {
             deleteButton.setVisibility(View.GONE);
         }
 
         if (savedInstanceState != null) {
             selectedPhoto = savedInstanceState.getParcelable(STATE_PHOTO);
-            if (selectedPhoto != null) avatar.setImageURI(selectedPhoto);
+            if (selectedPhoto != null) showPickedPhoto(selectedPhoto);
         }
 
         deleteButton.setOnClickListener(v -> {
@@ -113,8 +118,23 @@ public class ContactEditActivity extends Activity {
         if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK
                 && data != null && data.getData() != null) {
             selectedPhoto = data.getData();
-            avatar.setImageURI(selectedPhoto);
+            showPickedPhoto(selectedPhoto);
         }
+    }
+
+    private void showPickedPhoto(Uri uri) {
+        avatar.setImageURI(uri);
+        avatar.setClipToOutline(true);
+        avatar.setVisibility(View.VISIBLE);
+        avatarLetter.setVisibility(View.GONE);
+    }
+
+    private void updateAvatarLetter() {
+        String first = text(firstName);
+        if (first.isEmpty())
+            avatarLetter.setText(R.string.avatar_placeholder);
+        else
+            avatarLetter.setText(first.substring(0, 1).toUpperCase());
     }
 
     private void pickPhoto() {
@@ -167,9 +187,7 @@ public class ContactEditActivity extends Activity {
             return;
         }
 
-        File photo = new File(getFilesDir(), "avatars/contact_" + editingId + ".jpg");
-        if (photo.exists() && !photo.delete())
-            Log.w("AVATAR", "Could not delete " + photo);
+        AvatarStore.delete(this, editingId);
         finish();
     }
 

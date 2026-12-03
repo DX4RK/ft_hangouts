@@ -25,6 +25,7 @@
         </activity>
         <activity android:name=".ContactEditActivity" />
         <activity android:name=".ConversationActivity" />
+        <activity android:name=".ContactDetailActivity" />
 
         <receiver
             android:name=".receiver.SmsReceiver"

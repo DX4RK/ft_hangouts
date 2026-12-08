@@ -37,4 +37,5 @@
     <string name="delete_contact_desc">Are you sure? All message will be erased.</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
+    <string name="delete_contact_failed">Could not delete contact</string>
 </resources>

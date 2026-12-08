@@ -37,4 +37,5 @@
     <string name="delete_contact_desc">Êtes-vous sûr(e) ? Tous les messages seront effacés.</string>
     <string name="delete">Supprimer</string>
     <string name="cancel">Annuler</string>
+    <string name="delete_contact_failed">Impossible de supprimer le contact</string>
 </resources>

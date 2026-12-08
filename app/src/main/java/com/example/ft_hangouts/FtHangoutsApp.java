@@ -11,6 +11,7 @@ import java.util.Date;
 public class FtHangoutsApp extends Application
         implements Application.ActivityLifecycleCallbacks {
 
+    private boolean rotating = false;
     private int activitiesCount = 0;
     private long lastActivityTime = -1;
 
@@ -48,6 +49,10 @@ public class FtHangoutsApp extends Application
     @Override
     public void onActivityStarted(Activity activity) {
         activitiesCount++;
+        if (rotating) {
+            rotating = false;
+            return;
+        }
         if (activitiesCount == 1 && lastActivityTime != -1) {
             String time = DateFormat.getDateTimeInstance().format(new Date(lastActivityTime));
             Toast.makeText(activity, getString(R.string.last_background, time),
@@ -58,9 +63,12 @@ public class FtHangoutsApp extends Application
     @Override
     public void onActivityStopped(Activity activity) {
         activitiesCount--;
+        if (activity.isChangingConfigurations()) {
+            rotating = true;
+            return;
+        };
         if (activitiesCount == 0) {
             lastActivityTime = System.currentTimeMillis();
-            //Log.d("TIME_DEBUG", lastActivityTime.toString());
         }
     }
 }

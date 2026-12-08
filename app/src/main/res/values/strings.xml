@@ -34,4 +34,7 @@
     <string name="color_pink">Pink</string>
     <string name="color_yellow">Yellow</string>
     <string name="last_background">Last in background: %1$s</string>
+    <string name="delete_contact_desc">Are you sure? All message will be erased.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
 </resources>

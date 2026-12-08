@@ -34,4 +34,7 @@
     <string name="color_pink">Rose</string>
     <string name="color_yellow">Jaune</string>
     <string name="last_background">Dernière mise en arrière-plan : %1$s</string>
+    <string name="delete_contact_desc">Êtes-vous sûr(e) ? Tous les messages seront effacés.</string>
+    <string name="delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
 </resources>

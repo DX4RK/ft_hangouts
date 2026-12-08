@@ -94,10 +94,10 @@ public class ContactEditActivity extends Activity {
 
         deleteButton.setOnClickListener(v -> {
             new AlertDialog.Builder(ContactEditActivity.this)
-                    .setTitle("Delete Contact")
-                    .setMessage("Are you sure? All message will be erased.")
-                    .setPositiveButton("Delete", (dialog, which) -> deleteContact())
-                    .setNegativeButton("Cancel", null)
+                    .setTitle(R.string.delete_contact)
+                    .setMessage(R.string.delete_contact_desc)
+                    .setPositiveButton(R.string.delete, (dialog, which) -> deleteContact())
+                    .setNegativeButton(R.string.cancel, null)
                     .show();
         });
 

@@ -183,7 +183,7 @@ public class ContactEditActivity extends Activity {
         if (!isEditMode()) return;
 
         if (db.deleteContact(editingId) == 0) {
-            Toast.makeText(this, "Could not delete contact", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.delete_contact_failed, Toast.LENGTH_SHORT).show();
             return;
         }
 

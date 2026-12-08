@@ -66,7 +66,7 @@ public class FtHangoutsApp extends Application
         if (activity.isChangingConfigurations()) {
             rotating = true;
             return;
-        };
+        }
         if (activitiesCount == 0) {
             lastActivityTime = System.currentTimeMillis();
         }

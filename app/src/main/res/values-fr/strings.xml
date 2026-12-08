@@ -38,4 +38,6 @@
     <string name="delete">Supprimer</string>
     <string name="cancel">Annuler</string>
     <string name="delete_contact_failed">Impossible de supprimer le contact</string>
+    <string name="sms_sent">SMS envoyé !</string>
+    <string name="sms_failed">Votre SMS n’a pas pu être envoyé...</string>
 </resources>

@@ -38,4 +38,6 @@
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="delete_contact_failed">Could not delete contact</string>
+    <string name="sms_sent">SMS Sent!</string>
+    <string name="sms_failed">Your SMS has failed...</string>
 </resources>

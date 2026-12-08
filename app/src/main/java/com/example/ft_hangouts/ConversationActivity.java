@@ -176,9 +176,9 @@ public class ConversationActivity extends Activity {
         try {
             SmsManager smsManager = SmsManager.getDefault();
             smsManager.sendTextMessage(phoneNumber, null, smsBody, null, null);
-            Toast.makeText(getApplicationContext(), "Sms sent!", Toast.LENGTH_LONG).show();
+            Toast.makeText(getApplicationContext(), R.string.sms_sent, Toast.LENGTH_LONG).show();
         } catch (Exception ex) {
-            Toast.makeText(getApplicationContext(),"Your sms has failed...",
+            Toast.makeText(getApplicationContext(),R.string.sms_failed,
                     Toast.LENGTH_LONG).show();
             Log.d("SMS_DEBUG", ex.toString());
         }
